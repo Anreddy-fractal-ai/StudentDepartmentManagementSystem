@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard · Campusly{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-heading">
+    <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR CAMPUS, AT A GLANCE</p>
+        <h1>Good morning, <span>Administrator</span> <span class="wave">✦</span></h1>
+        <p class="page-intro">Here’s what’s happening across your campus today.</p>
+    </div>
+    <a class="button button-primary" href="{% url 'add_student' %}"><span class="button-plus">+</span> Add a student</a>
+</section>
+
+<section class="welcome-banner" aria-label="Campus overview">
+    <div class="welcome-copy">
+        <span class="welcome-tag"><span class="live-pulse"></span> CAMPUS OVERVIEW</span>
+        <h2>Small steps today.<br><span>Big futures tomorrow.</span></h2>
+        <p>Keep your campus connected, organized, and ready for what’s next.</p>
+        <a href="{% url 'students' %}" class="banner-link">Explore your students <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="campus-art" aria-hidden="true">
+        <svg class="hero-campus-svg" viewBox="0 0 340 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bookCover" x1="89" y1="113" x2="221" y2="188" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE7A8"/><stop offset="1" stop-color="#F4B96F"/></linearGradient>
+                <linearGradient id="pageFill" x1="135" y1="120" x2="236" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDF5F0"/></linearGradient>
+                <linearGradient id="capFill" x1="130" y1="59" x2="237" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#B4D8FF"/><stop offset="1" stop-color="#7CA8F0"/></linearGradient>
+            </defs>
+            <circle cx="266" cy="47" r="31" fill="#FFD88B" fill-opacity=".92"/>
+            <path d="M37 68c0-7 6-13 13-13 3-10 18-12 24-3 9-2 17 4 17 13 0 2-1 4-2 6H42c-3-1-5-2-5-3Z" fill="#D6F1F4" fill-opacity=".48"/>
+            <path d="M265 111c0-6 5-10 11-10 3-8 15-10 20-3 7-1 13 4 13 11 0 2-1 3-2 5h-38c-2-1-4-1-4-3Z" fill="#D6F1F4" fill-opacity=".32"/>
+            <path d="m60 154 26-15v-22h41v22l26 15v31H60v-31Z" fill="#7CCBC0" fill-opacity=".75" stroke="#E8FFFA" stroke-width="2"/>
+            <path d="m79 137 27-16 28 16" stroke="#E8FFFA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M95 185v-19c0-7 5-12 12-12s12 5 12 12v19" fill="#F5D798"/>
+            <g class="hero-book-float">
+                <path d="M101 127c21-9 43-8 63 1v55c-20-9-42-10-63-1v-55Z" fill="url(#pageFill)" stroke="#F8FFFE" stroke-width="3"/>
+                <path d="M164 128c20-9 43-10 64-1v55c-21-9-44-8-64 1v-55Z" fill="url(#pageFill)" stroke="#F8FFFE" stroke-width="3"/>
+                <path d="M164 129v55" stroke="#82C8BD" stroke-width="2"/>
+                <path d="M112 140c12-4 24-4 37-1M112 149c12-4 24-4 37-1M177 139c12-3 24-3 37 1M177 148c12-3 24-3 37 1" stroke="#A8DCD4" stroke-width="2" stroke-linecap="round"/>
+                <path d="m101 127 63 13v52l-63-14v-51Z" fill="url(#bookCover)" fill-opacity=".46"/>
+            </g>
+            <g class="hero-cap-float">
+                <path d="m132 76 48-24 48 24-48 24-48-24Z" fill="url(#capFill)" stroke="#F4FAFF" stroke-width="2"/>
+                <path d="m151 86 29 15 29-15v15c-16 14-42 14-58 0V86Z" fill="#8CB7F2" stroke="#F4FAFF" stroke-width="2"/>
+                <path d="m228 77 9 4v25" stroke="#FFE4A5" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="237" cy="108" r="4" fill="#FFE4A5"/>
+            </g>
+            <path class="hero-sparkle hero-sparkle-one" d="m102 55 3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" fill="#B8F2E9"/>
+            <path class="hero-sparkle hero-sparkle-two" d="m293 129 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" fill="#FFE8B4"/>
+            <ellipse cx="176" cy="190" rx="114" ry="9" fill="#0B2C4E" fill-opacity=".13"/>
+        </svg>
+        <span class="hero-float-card hero-float-card-one"><span class="hero-float-icon">✦</span> Keep growing</span>
+        <span class="hero-float-card hero-float-card-two"><span class="hero-float-dot"></span> Bright futures</span>
+    </div>
+</section>
+
+<div class="section-title-row">
+    <div><h2 class="section-title">Campus snapshot</h2><p class="section-subtitle">A little progress adds up to a lot.</p></div>
+    <span class="updated-label"><span class="online-dot"></span> Live overview</span>
+</div>
+<div class="stats-grid" id="statsGrid" aria-live="polite">
+    <article class="stat-card stat-blue" style="--card-delay: 0ms">
+        <div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></svg></span><span class="stat-kicker">CAMPUS</span></div>
+        <p class="stat-value" data-count="total_departments">—</p><p class="stat-label">Departments</p><a class="stat-link" href="{% url 'departments' %}">View departments <span>→</span></a>
+        <span class="stat-orb"></span>
+    </article>
+    <article class="stat-card stat-teal" style="--card-delay: 70ms">
+        <div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></span><span class="stat-kicker">COMMUNITY</span></div>
+        <p class="stat-value" data-count="total_students">—</p><p class="stat-label">Total students</p><a class="stat-link" href="{% url 'students' %}">Meet your students <span>→</span></a>
+        <span class="stat-orb"></span>
+    </article>
+    <article class="stat-card stat-green" style="--card-delay: 140ms">
+        <div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/><circle cx="12" cy="12" r="9"/></svg></span><span class="stat-kicker">ON CAMPUS</span></div>
+        <p class="stat-value" data-count="active_students">—</p><p class="stat-label">Active students</p><a class="stat-link" href="{% url 'students' %}?status=Active">See active students <span>→</span></a>
+        <span class="stat-orb"></span>
+    </article>
+    <article class="stat-card stat-amber" style="--card-delay: 210ms">
+        <div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><span class="stat-kicker">AWAY</span></div>
+        <p class="stat-value" data-count="inactive_students">—</p><p class="stat-label">Inactive students</p><a class="stat-link" href="{% url 'students' %}?status=Inactive">View inactive students <span>→</span></a>
+        <span class="stat-orb"></span>
+    </article>
+    <article class="stat-card stat-purple" style="--card-delay: 280ms">
+        <div class="stat-top"><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span><span class="stat-kicker">ALUMNI</span></div>
+        <p class="stat-value" data-count="graduated_students">—</p><p class="stat-label">Graduated students</p><a class="stat-link" href="{% url 'students' %}?status=Graduated">Celebrate alumni <span>→</span></a>
+        <span class="stat-orb"></span>
+    </article>
+</div>
+<div class="dashboard-bottom">
+    <article class="insight-card">
+        <div class="insight-heading"><span class="insight-icon">✦</span><div><h3>A campus full of possibility</h3><p>Your student community is growing every day.</p></div></div>
+        <div class="growth-track"><span class="growth-fill"></span></div>
+        <div class="growth-caption"><span>Keep building momentum</span><span class="growth-badge">One student at a time</span></div>
+    </article>
+    <a class="create-card" href="{% url 'add_department' %}">
+        <span class="create-icon">＋</span><span><strong>Grow your campus</strong><small>Add a department to get started</small></span><span class="create-arrow">→</span>
+    </a>
+</div>
+<p class="inline-feedback" id="dashboardMessage" role="status"></p>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+    const numberFormatter = new Intl.NumberFormat();
+    const counters = document.querySelectorAll('[data-count]');
+    const message = document.getElementById('dashboardMessage');
+    const animateCount = (element, end) => {
+        const duration = 850;
+        const start = performance.now();
+        const update = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            element.textContent = numberFormatter.format(Math.round(end * eased));
+            if (progress < 1) requestAnimationFrame(update);
+        };
+        requestAnimationFrame(update);
+    };
+    fetch(`${window.STUDENT_API_BASE}/dashboard/summary/`)
+        .then((response) => {
+            if (!response.ok) throw new Error('Dashboard data is unavailable right now.');
+            return response.json();
+        })
+        .then((data) => counters.forEach((element) => {
+            const value = Number(data[element.dataset.count]);
+            if (Number.isFinite(value)) animateCount(element, value);
+            else element.textContent = '0';
+        }))
+        .catch((error) => {
+            counters.forEach((element) => { element.textContent = '—'; });
+            message.textContent = `${error.message} Please check the API connection and refresh.`;
+            message.classList.add('feedback-error');
+        });
+})();
+</script>
+{% endblock %}

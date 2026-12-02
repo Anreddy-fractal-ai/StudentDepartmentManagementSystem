@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Departments · Campusly{% endblock %}
+{% block breadcrumb %}Departments{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> THE HEART OF YOUR CAMPUS</p><h1>Departments</h1><p class="page-intro">The people and programs that make your campus special.</p></div>
+    <a class="button button-primary" href="{% url 'add_department' %}"><span class="button-plus">+</span> Add department</a>
+</section>
+<section class="content-card">
+    <div class="table-toolbar">
+        <div><h2 class="section-title">All departments</h2><p class="section-subtitle"><span class="result-count" id="departmentCount">—</span> academic departments</p></div>
+        <label class="search-field" for="departmentSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="departmentSearch" type="search" placeholder="Search departments..." autocomplete="off"><kbd>⌘ K</kbd></label>
+    </div>
+    <div class="department-grid" id="departmentGrid" role="list" aria-live="polite">
+        <div class="directory-loading"><span class="spinner"></span> Bringing departments together...</div>
+    </div>
+    <div class="table-foot"><span>Showing <strong id="departmentShown">0</strong> departments</span><span class="foot-dot"></span><span>Campus directory</span></div>
+    <p class="inline-feedback table-feedback" id="departmentMessage" role="status"></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+    const grid = document.getElementById('departmentGrid');
+    const search = document.getElementById('departmentSearch');
+    const message = document.getElementById('departmentMessage');
+    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+    const showEmpty = (title, detail) => {
+        grid.innerHTML = `<div class="empty-state"><span class="empty-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52h40M17 52V23l15-9 15 9v29M25 30h.1M39 30h.1M25 38h.1M39 38h.1M28 52V43h8v9"/><path d="m8 17 4-2m39 1 4 2"/></svg></span><strong>${escapeHTML(title)}</strong><span>${escapeHTML(detail)}</span></div>`;
+    };
+    const loadDepartments = () => {
+        const query = new URLSearchParams();
+        const value = search.value.trim();
+        if (value) query.set('search', value);
+        grid.innerHTML = '<div class="directory-loading"><span class="spinner"></span> Bringing departments together...</div>';
+        message.textContent = '';
+        fetch(`${window.STUDENT_API_BASE}/departments/?${query.toString()}`)
+            .then((response) => {
+                if (!response.ok) throw new Error('Could not load departments. Please try again.');
+                return response.json();
+            })
+            .then((payload) => {
+                const departments = Array.isArray(payload) ? payload : payload.results;
+                if (!Array.isArray(departments)) throw new Error('The department response was not in the expected format.');
+                document.getElementById('departmentCount').textContent = numberFormat.format(departments.length);
+                document.getElementById('departmentShown').textContent = numberFormat.format(departments.length);
+                if (!departments.length) {
+                    showEmpty(value ? 'No departments found' : 'Your campus starts here', value ? 'Try another search, or clear the search box.' : 'Add your first department to build your campus directory.');
+                    return;
+                }
+                grid.innerHTML = departments.map((department, index) => `
+                    <article class="department-card" role="listitem" style="--card-delay:${Math.min(index, 8) * 45}ms">
+                        <div class="department-card-top">
+                            <span class="department-mark" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></svg>
+                            </span>
+                            <span class="code-pill">${escapeHTML(department.department_code)}</span>
+                            <span class="status-badge ${department.is_active ? 'status-active' : 'status-inactive'}"><i></i>${department.is_active ? 'Active' : 'Inactive'}</span>
+                        </div>
+                        <h3>${escapeHTML(department.department_name)}</h3>
+                        <p class="department-description">${escapeHTML(department.description || 'A learning community built for curious minds.')}</p>
+                        <div class="department-card-footer">
+                            <div class="department-lead"><span class="lead-avatar">${escapeHTML((department.hod_name || 'D').slice(0, 1).toUpperCase())}</span><span><small>DEPARTMENT LEAD</small><strong>${escapeHTML(department.hod_name || 'Not assigned')}</strong></span></div>
+                            <a class="department-contact" href="mailto:${escapeHTML(department.email)}" aria-label="Email ${escapeHTML(department.department_name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+                        </div>
+                    </article>`).join('');
+            })
+            .catch((error) => {
+                document.getElementById('departmentCount').textContent = '—';
+                document.getElementById('departmentShown').textContent = '0';
+                showEmpty('We couldn’t load departments', 'Check that the department API is running, then try again.');
+                message.textContent = error.message;
+                message.classList.add('feedback-error');
+            });
+    };
+    const numberFormat = new Intl.NumberFormat();
+    let searchTimer;
+    search.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(loadDepartments, 250);
+    });
+    search.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') { search.value = ''; loadDepartments(); }
+    });
+    loadDepartments();
+})();
+</script>
+{% endblock %}

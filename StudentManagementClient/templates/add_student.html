@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}Add student · Campusly{% endblock %}
+{% block breadcrumb %}Add student{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> A NEW STORY STARTS HERE</p><h1>Welcome a new student</h1><p class="page-intro">A few details are all it takes to help someone find their place.</p></div>
+    <a class="button button-quiet" href="{% url 'students' %}"><span aria-hidden="true">←</span> Back to students</a>
+</section>
+<div class="student-form-layout">
+    <section class="content-card form-card student-registration-card">
+        <div class="form-card-heading"><span class="form-heading-icon student-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></span><div><h2>Student registration</h2><p>All the essentials, gathered in one place.</p></div><span class="step-indicator"><i></i><i></i><i></i> 3 sections</span></div>
+        <form id="studentForm" class="form-grid" novalidate>
+            <div class="form-section form-field-wide"><span class="section-number">01</span><div><h3>Personal details</h3><p>Let’s get to know your student.</p></div><span class="section-rule"></span></div>
+            <label class="form-field"><span>First name <b>*</b></span><span class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><input type="text" id="first_name" name="first_name" placeholder="First name" maxlength="100" required></span><small class="field-error" data-error-for="first_name"></small></label>
+            <label class="form-field"><span>Last name <b>*</b></span><span class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><input type="text" id="last_name" name="last_name" placeholder="Last name" maxlength="100" required></span><small class="field-error" data-error-for="last_name"></small></label>
+            <label class="form-field"><span>Email address <b>*</b></span><span class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input type="email" id="student_email" name="email" placeholder="student@university.edu" required></span><small class="field-error" data-error-for="email"></small></label>
+            <label class="form-field"><span>Phone number <b>*</b></span><span class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.7L8 11a16 16 0 0 0 5 5l1.8-1.9a2 2 0 0 1 1.7-.6l2.8.5a2 2 0 0 1 1.7 2Z"/></svg><input type="tel" id="phone_number" name="phone_number" placeholder="10-digit number" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></span><small class="field-error" data-error-for="phone_number"></small></label>
+            <label class="form-field"><span>Date of birth <b>*</b></span><span class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><input type="date" id="date_of_birth" name="date_of_birth" required></span><small class="field-error" data-error-for="date_of_birth"></small></label>
+            <label class="form-field"><span>Gender <b>*</b></span><span class="select-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M12 12v9m-4-4h8"/></svg><select id="gender" name="gender" required><option value="" disabled selected>Select gender</option><option value="Female">Female</option><option value="Male">Male</option><option value="Other">Other</option></select><span class="select-chevron">⌄</span></span><small class="field-error" data-error-for="gender"></small></label>
+            <label class="form-field form-field-wide"><span>Home address <b>*</b></span><span class="input-wrap input-wrap-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-7h6v7"/></svg><textarea id="address" name="address" placeholder="Street address, city, region..." rows="2" required></textarea></span><small class="field-error" data-error-for="address"></small></label>
+
+            <div class="form-section form-field-wide"><span class="section-number section-number-teal">02</span><div><h3>Academic journey</h3><p>Connect them to the right learning community.</p></div><span class="section-rule"></span></div>
+            <label class="form-field"><span>Roll number <b>*</b></span><span class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 5 21M19 3l-3 18M3 9h18M2 15h18"/></svg><input type="text" id="roll_number" name="roll_number" placeholder="e.g. 2026-CS-014" maxlength="20" required></span><small class="field-error" data-error-for="roll_number"></small></label>
+            <label class="form-field"><span>Department <b>*</b></span><span class="select-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M10 21v-4h4v4"/></svg><select id="department" name="department" required><option value="" disabled selected>Choose a department</option></select><span class="select-chevron">⌄</span></span><small class="field-error" data-error-for="department"></small></label>
+            <label class="form-field"><span>Course name <b>*</b></span><span class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><input type="text" id="course_name" name="course_name" placeholder="e.g. BSc Computer Science" maxlength="100" required></span><small class="field-error" data-error-for="course_name"></small></label>
+            <label class="form-field"><span>Admission date <b>*</b></span><span class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><input type="date" id="admission_date" name="admission_date" required></span><small class="field-error" data-error-for="admission_date"></small></label>
+
+            <div class="form-section form-field-wide"><span class="section-number section-number-purple">03</span><div><h3>Academic standing</h3><p>Record their current progress and status.</p></div><span class="section-rule"></span></div>
+            <label class="form-field"><span>Current percentage <b>*</b></span><span class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 5-14 14M7 7h.01M17 17h.01"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></svg><input type="number" id="percentage" name="percentage" placeholder="0.00" min="0" max="100" step="0.01" required></span><small class="field-error" data-error-for="percentage"></small></label>
+            <label class="form-field"><span>Student status <b>*</b></span><span class="select-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><select id="student_status" name="student_status" required><option value="Active" selected>Active</option><option value="Inactive">Inactive</option><option value="Graduated">Graduated</option></select><span class="select-chevron">⌄</span></span><small class="field-error" data-error-for="student_status"></small></label>
+            <div class="form-submit-row form-field-wide"><p class="required-note"><b>*</b> Required fields</p><button class="button button-primary submit-button" type="submit"><span class="submit-label">Create student profile</span><span class="submit-arrow">→</span></button></div>
+            <p class="form-feedback form-field-wide" id="studentMessage" role="status"></p>
+        </form>
+    </section>
+    <aside class="student-preview-column">
+        <div class="student-preview-card">
+            <span class="preview-kicker">A NEW FACE ON CAMPUS</span>
+            <div class="student-avatar-art" aria-hidden="true"><span class="avatar-orbit"></span><span class="avatar-spark avatar-spark-one">✦</span><span class="avatar-spark avatar-spark-two">✧</span><div class="avatar-head"></div><div class="avatar-body"></div><div class="avatar-book"></div></div>
+            <div class="preview-name" id="previewName">Your student</div>
+            <p class="preview-department" id="previewDepartment">A story about to begin</p>
+            <div class="preview-divider"></div>
+            <div class="preview-detail"><span>ROLL NUMBER</span><strong id="previewRoll">Waiting for details</strong></div>
+            <div class="preview-detail"><span>COURSE</span><strong id="previewCourse">—</strong></div>
+            <span class="preview-status"><i></i> Ready to join</span>
+        </div>
+        <div class="preview-note"><span class="preview-note-icon">✧</span><span><strong>Good to know</strong><small>Student details are saved securely to your campus directory.</small></span></div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+    const form = document.getElementById('studentForm');
+    const feedback = document.getElementById('studentMessage');
+    const submit = form.querySelector('button[type="submit"]');
+    const departmentSelect = document.getElementById('department');
+    const today = new Date();
+    const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    document.getElementById('date_of_birth').max = localDate;
+    document.getElementById('admission_date').max = localDate;
+    const getValue = (id) => document.getElementById(id).value.trim();
+    const updatePreview = () => {
+        const name = `${getValue('first_name')} ${getValue('last_name')}`.trim();
+        document.getElementById('previewName').textContent = name || 'Your student';
+        document.getElementById('previewDepartment').textContent = departmentSelect.selectedOptions[0]?.textContent || 'A story about to begin';
+        document.getElementById('previewRoll').textContent = getValue('roll_number') || 'Waiting for details';
+        document.getElementById('previewCourse').textContent = getValue('course_name') || '—';
+    };
+    ['first_name', 'last_name', 'roll_number', 'course_name'].forEach((id) => document.getElementById(id).addEventListener('input', updatePreview));
+    departmentSelect.addEventListener('change', updatePreview);
+    fetch(`${window.STUDENT_API_BASE}/departments/`)
+        .then((response) => {
+            if (!response.ok) throw new Error('Departments could not be loaded. Please try again later.');
+            return response.json();
+        })
+        .then((payload) => {
+            const departments = Array.isArray(payload) ? payload : payload.results;
+            if (!Array.isArray(departments)) throw new Error('The department response was not in the expected format.');
+            departments.forEach((department) => {
+                const option = document.createElement('option');
+                option.value = department.id;
+                option.textContent = `${department.department_name} · ${department.department_code}`;
+                departmentSelect.append(option);
+            });
+            if (!departments.length) {
+                departmentSelect.disabled = true;
+                feedback.textContent = 'Add a department before registering a student.';
+                feedback.classList.add('feedback-error');
+            }
+        })
+        .catch((error) => {
+            departmentSelect.disabled = true;
+            feedback.textContent = error.message;
+            feedback.classList.add('feedback-error');
+        });
+    const clearErrors = () => {
+        form.querySelectorAll('.field-error').forEach((item) => { item.textContent = ''; });
+        form.querySelectorAll('.input-wrap.is-invalid, .select-wrap.is-invalid').forEach((item) => item.classList.remove('is-invalid'));
+        feedback.textContent = '';
+        feedback.className = 'form-feedback form-field-wide';
+    };
+    const showErrors = (errors) => {
+        let firstInvalid;
+        Object.entries(errors).forEach(([field, messages]) => {
+            const input = document.getElementById(field === 'email' ? 'student_email' : field);
+            const target = form.querySelector(`[data-error-for="${field}"]`);
+            if (input && target) {
+                target.textContent = Array.isArray(messages) ? messages.join(' ') : String(messages);
+                input.closest('.input-wrap, .select-wrap').classList.add('is-invalid');
+                firstInvalid ||= input;
+            } else {
+                feedback.textContent += `${Array.isArray(messages) ? messages.join(' ') : String(messages)} `;
+            }
+        });
+        if (firstInvalid) firstInvalid.focus();
+        feedback.classList.add('feedback-error');
+    };
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        clearErrors();
+        if (!form.reportValidity()) return;
+        if (departmentSelect.disabled) {
+            feedback.textContent = 'A department must be available before registering a student.';
+            feedback.classList.add('feedback-error');
+            return;
+        }
+        submit.disabled = true;
+        submit.classList.add('is-loading');
+        submit.querySelector('.submit-label').textContent = 'Creating student…';
+        const payload = {
+            roll_number: getValue('roll_number'),
+            first_name: getValue('first_name'),
+            last_name: getValue('last_name'),
+            email: getValue('student_email'),
+            phone_number: getValue('phone_number'),
+            date_of_birth: getValue('date_of_birth'),
+            gender: getValue('gender'),
+            address: getValue('address'),
+            admission_date: getValue('admission_date'),
+            course_name: getValue('course_name'),
+            percentage: getValue('percentage'),
+            student_status: getValue('student_status'),
+            department: Number(departmentSelect.value)
+        };
+        fetch(`${window.STUDENT_API_BASE}/students/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+            .then(async (response) => {
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) throw Object.assign(new Error('Please review the details and try again.'), { data });
+                return data;
+            })
+            .then(() => {
+                feedback.textContent = 'Student profile created successfully. Welcome to the community!';
+                feedback.classList.add('feedback-success');
+                form.reset();
+                document.getElementById('student_status').value = 'Active';
+                updatePreview();
+            })
+            .catch((error) => {
+                if (error.data && typeof error.data === 'object') showErrors(error.data);
+                else {
+                    feedback.textContent = error.message || 'We could not create the student profile. Check your API connection and try again.';
+                    feedback.classList.add('feedback-error');
+                }
+            })
+            .finally(() => {
+                submit.disabled = false;
+                submit.classList.remove('is-loading');
+                submit.querySelector('.submit-label').textContent = 'Create student profile';
+            });
+    });
+})();
+</script>
+{% endblock %}

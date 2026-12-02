@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Students · Campusly{% endblock %}
+{% block breadcrumb %}Students{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> OUR BRIGHTEST PEOPLE</p><h1>Students</h1><p class="page-intro">Every name has a story. Find the people who make your campus.</p></div>
+    <a class="button button-primary" href="{% url 'add_student' %}"><span class="button-plus">+</span> Add student</a>
+</section>
+<section class="content-card">
+    <div class="table-toolbar student-toolbar">
+        <div><h2 class="section-title">Student directory</h2><p class="section-subtitle"><span class="result-count" id="studentCount">—</span> students in your community</p></div>
+        <div class="table-filters">
+            <label class="search-field" for="studentSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="studentSearch" type="search" placeholder="Search students..." autocomplete="off"></label>
+            <label class="select-field"><span class="sr-only">Filter by department</span><select id="departmentFilter"><option value="">All departments</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></label>
+            <label class="select-field"><span class="sr-only">Filter by status</span><select id="statusFilter"><option value="">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option><option value="Graduated">Graduated</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></label>
+        </div>
+    </div>
+    <div class="profile-grid" id="studentGrid" role="list" aria-live="polite">
+        <div class="directory-loading"><span class="spinner"></span> Finding your students...</div>
+    </div>
+    <div class="table-foot"><span>Showing <strong id="studentShown">0</strong> students</span><span class="foot-dot"></span><span>Student directory</span></div>
+    <p class="inline-feedback table-feedback" id="studentMessage" role="status"></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+    const grid = document.getElementById('studentGrid');
+    const search = document.getElementById('studentSearch');
+    const departmentFilter = document.getElementById('departmentFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const message = document.getElementById('studentMessage');
+    const numberFormat = new Intl.NumberFormat();
+    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+    const formatScore = (value) => {
+        const score = Number(value);
+        return Number.isFinite(score) ? Math.min(100, Math.max(0, score)) : 0;
+    };
+    const showEmpty = (title, detail) => {
+        grid.innerHTML = `<div class="empty-state"><span class="empty-art student-empty-art"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="21" r="10"/><path d="M13 55v-5a19 19 0 0 1 38 0v5M7 18l25-11 25 11-25 11L7 18Z"/></svg></span><strong>${escapeHTML(title)}</strong><span>${escapeHTML(detail)}</span></div>`;
+    };
+    const loadDepartments = () => fetch(`${window.STUDENT_API_BASE}/departments/`)
+        .then((response) => {
+            if (!response.ok) throw new Error('Could not load departments for the filter.');
+            return response.json();
+        })
+        .then((payload) => {
+            const departments = Array.isArray(payload) ? payload : payload.results;
+            if (!Array.isArray(departments)) throw new Error('The department response was not in the expected format.');
+            departments.forEach((department) => {
+                const option = document.createElement('option');
+                option.value = department.id;
+                option.textContent = department.department_name;
+                departmentFilter.append(option);
+            });
+        })
+        .catch((error) => {
+            message.textContent = error.message;
+            message.classList.add('feedback-error');
+        });
+    const loadStudents = () => {
+        const query = new URLSearchParams();
+        if (search.value.trim()) query.set('search', search.value.trim());
+        if (departmentFilter.value) query.set('department', departmentFilter.value);
+        if (statusFilter.value) query.set('student_status', statusFilter.value);
+        grid.innerHTML = '<div class="directory-loading"><span class="spinner"></span> Finding your students...</div>';
+        message.textContent = '';
+        fetch(`${window.STUDENT_API_BASE}/students/?${query.toString()}`)
+            .then((response) => {
+                if (!response.ok) throw new Error('Could not load students. Please try again.');
+                return response.json();
+            })
+            .then((payload) => {
+                const students = Array.isArray(payload) ? payload : payload.results;
+                if (!Array.isArray(students)) throw new Error('The student response was not in the expected format.');
+                document.getElementById('studentCount').textContent = numberFormat.format(students.length);
+                document.getElementById('studentShown').textContent = numberFormat.format(students.length);
+                if (!students.length) {
+                    showEmpty(search.value || departmentFilter.value || statusFilter.value ? 'No students match those filters' : 'Your student community is waiting', 'Try changing your search or filters, or add a new student.');
+                    return;
+                }
+                grid.innerHTML = students.map((student, index) => {
+                    const fullName = `${student.first_name || ''} ${student.last_name || ''}`.trim();
+                    const status = student.student_status || 'Active';
+                    const statusClass = status.toLowerCase().replace(/[^a-z0-9-]/g, '');
+                    const score = formatScore(student.percentage);
+                    return `<article class="student-card" role="listitem" style="--card-delay:${Math.min(index, 8) * 45}ms">
+                        <div class="student-card-top">
+                            <span class="profile-avatar">${escapeHTML((student.first_name || 'S').slice(0, 1).toUpperCase())}</span>
+                            <span class="status-badge status-${escapeHTML(statusClass)}"><i></i>${escapeHTML(status)}</span>
+                        </div>
+                        <div class="student-card-identity"><h3>${escapeHTML(fullName || 'Student')}</h3><a href="mailto:${escapeHTML(student.email)}">${escapeHTML(student.email || 'No email')}</a></div>
+                        <div class="student-card-details">
+                            <div><small>DEPARTMENT</small><strong>${escapeHTML(student.department_name || 'Unassigned')}</strong></div>
+                            <div><small>COURSE</small><strong>${escapeHTML(student.course_name || 'Not specified')}</strong></div>
+                        </div>
+                        <div class="student-card-progress">
+                            <div class="progress-label"><span>Academic progress</span><strong>${score.toFixed(1)}%</strong></div>
+                            <div class="progress-track" role="img" aria-label="Academic progress ${score.toFixed(1)} percent"><span style="width:${score}%"></span></div>
+                        </div>
+                        <div class="student-card-footer"><span>ROLL NUMBER</span><span class="code-pill">${escapeHTML(student.roll_number || '—')}</span></div>
+                    </article>`;
+                }).join('');
+            })
+            .catch((error) => {
+                document.getElementById('studentCount').textContent = '—';
+                document.getElementById('studentShown').textContent = '0';
+                showEmpty('We couldn’t load students', 'Check that the student API is running, then try again.');
+                message.textContent = error.message;
+                message.classList.add('feedback-error');
+            });
+    };
+    let searchTimer;
+    search.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(loadStudents, 250);
+    });
+    search.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') { search.value = ''; loadStudents(); }
+    });
+    departmentFilter.addEventListener('change', loadStudents);
+    statusFilter.addEventListener('change', loadStudents);
+    const params = new URLSearchParams(window.location.search);
+    if (['Active', 'Inactive', 'Graduated'].includes(params.get('status'))) statusFilter.value = params.get('status');
+    loadDepartments().then(loadStudents);
+})();
+</script>
+{% endblock %}
